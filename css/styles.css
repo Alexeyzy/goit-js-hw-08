@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.gallery-item {
+  flex-basis: calc((100% - 48px) / 3);
+  box-sizing: border-box;
+}
+
+.gallery-link {
+  display: block;
+}
+
+.gallery-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+.gallery-image:hover {
+  transform: scale(1.03);
+  border-color: rgba(37, 38, 39, 0.6);
+  box-shadow: 0 0 8px rgba(37, 38, 39, 0.6);
+  cursor: pointer;
+}
+
+/* modal */
+.modal {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgb(255, 255, 255, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.modal-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  
+  border-radius: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 36px;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s ease;
+  z-index: 2;
+}
+.modal-close:hover {
+  color: #ff0000;
+}
+
+.modal-controls .counter {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #555;
+  padding: 4px 10px;
+  z-index: 2;
+}
+
+.modal-controls .prev,
+.modal-controls .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 50px;
+  color: #333;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.2s ease;
+}
+
+.modal-controls .prev {
+  left: 20px;
+}
+
+.modal-controls .next {
+  right: 20px;
+}
+
+.modal-controls .prev:hover,
+.modal-controls .next:hover {
+  color: #007bff;
+}
+
+.modal-controls button {
+  pointer-events: all;
+}
